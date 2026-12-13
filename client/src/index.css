@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #151515;
+  --ink-2: #1f1f1f;
+  --ivory: #f3f1eb;
+  --white: #ffffff;
+  --lime: #c8f03c;
+  --lime-2: #b4df1e;
+  --violet: #6b46e5;
+  --violet-soft: #ede7fb;
+  --grey: #6b6a65;
+  --grey-dark: #a6a49d;
+  --line: #cfcbc0;
+  --line-dark: #2e2e2e;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Editorial rich-text prose styling */
+.hos-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #242422;
+}
+.hos-prose h2 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  color: var(--ink);
+  scroll-margin-top: 90px;
+}
+.hos-prose h3 {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.65rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  scroll-margin-top: 90px;
+}
+.hos-prose p {
+  margin-bottom: 1.15rem;
+}
+.hos-prose ul,
+.hos-prose ol {
+  margin: 1rem 0 1.25rem 1.4rem;
+}
+.hos-prose ul {
+  list-style-type: disc;
+}
+.hos-prose ol {
+  list-style-type: decimal;
+}
+.hos-prose li {
+  margin-bottom: 0.45rem;
+}
+.hos-prose a {
+  color: var(--violet);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hos-prose blockquote {
+  border-left: 4px solid var(--lime);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.9rem 1.2rem;
+  border-radius: 0 12px 12px 0;
+  margin: 1.4rem 0;
+  font-style: italic;
+}
+.hos-prose pre {
+  background: var(--ink);
+  color: #f4f4f0;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin: 1.35rem 0;
+  font-size: 0.9rem;
+}
+.hos-prose code {
+  background: rgba(21, 21, 21, 0.08);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+.hos-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+.hos-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.hos-prose th,
+.hos-prose td {
+  border: 1px solid var(--line);
+  padding: 0.75rem 0.95rem;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.hos-prose th {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.hos-prose img {
+  border-radius: 14px;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hero slab stagger animation + LED blink */
+@keyframes slabSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ledPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+.slab-enter {
+  animation: slabSettle 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slab-delay-1 {
+  animation-delay: 0.08s;
+}
+.slab-delay-2 {
+  animation-delay: 0.18s;
+}
+.slab-delay-3 {
+  animation-delay: 0.28s;
+}
+.slab-delay-4 {
+  animation-delay: 0.38s;
+}
+.led-blink {
+  animation: ledPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .slab-enter,
+  .led-blink {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus outline accessibility */
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+}
+
+/* TipTap editor canvas */
+.ProseMirror {
+  min-height: 360px;
+  outline: none;
+  padding: 1rem;
+}
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #cfcbc0;
+  padding: 0.5rem 0.75rem;
+}
+.ProseMirror th {
+  background: #f3f1eb;
+  font-weight: 600;
+}
